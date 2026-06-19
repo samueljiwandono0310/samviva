@@ -28,12 +28,14 @@ class SamvivaLivenessFailure {
         message: 'Challenge "$challengeName" timed out',
       );
 
-  factory SamvivaLivenessFailure.cameraPermissionDenied() => const SamvivaLivenessFailure(
+  factory SamvivaLivenessFailure.cameraPermissionDenied() =>
+      const SamvivaLivenessFailure(
         reason: SamvivaLivenessFailureReason.cameraPermissionDenied,
         message: 'Camera permission denied',
       );
 
-  factory SamvivaLivenessFailure.cameraError(Object error) => SamvivaLivenessFailure(
+  factory SamvivaLivenessFailure.cameraError(Object error) =>
+      SamvivaLivenessFailure(
         reason: SamvivaLivenessFailureReason.cameraError,
         message: 'Camera error: $error',
       );

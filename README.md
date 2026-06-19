@@ -87,7 +87,7 @@ headTurnAngle: 10.0  // relaxed — slight turn counts
 ```yaml
 # pubspec.yaml
 dependencies:
-  samviva: ^0.2.0
+  samviva: ^1.0.0
 ```
 
 Then run:

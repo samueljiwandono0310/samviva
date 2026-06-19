@@ -1,0 +1,18 @@
+# Scripts — local use only, not for distribution
+scripts/
+
+# Dart/Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+build/
+.packages
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store

@@ -1,3 +1,9 @@
+/// Samviva — a Flutter liveness detection library powered by Google ML Kit.
+///
+/// Drop [SamvivaLivenessView] into any [Scaffold] body to instantly add
+/// active liveness challenges (blink, smile, head turn) with configurable
+/// probability thresholds, full UI customization, and built-in localisation
+/// support.
 library samviva;
 
 export 'src/models/liveness_challenge.dart';

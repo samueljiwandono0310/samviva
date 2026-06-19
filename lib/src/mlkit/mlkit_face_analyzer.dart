@@ -19,7 +19,8 @@ class MlKitFaceAnalyzer {
   MlKitFaceAnalyzer()
       : _detector = FaceDetector(
           options: FaceDetectorOptions(
-            enableClassification: true, // enables smilingProbability + eyeOpenProbability
+            enableClassification:
+                true, // enables smilingProbability + eyeOpenProbability
             performanceMode: FaceDetectorMode.fast,
             minFaceSize: 0.15,
           ),

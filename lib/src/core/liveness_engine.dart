@@ -25,7 +25,8 @@ class SamvivaLivenessEngine {
 
   bool get isCompleted => _currentIndex >= challenges.length;
 
-  List<SamvivaLivenessChallenge> get completedChallenges => List.unmodifiable(_completed);
+  List<SamvivaLivenessChallenge> get completedChallenges =>
+      List.unmodifiable(_completed);
 
   int get completedCount => _completed.length;
 

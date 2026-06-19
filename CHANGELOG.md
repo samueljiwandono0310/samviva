@@ -1,47 +1,34 @@
-## 0.2.0
+## 1.0.0
 
-### Breaking changes
+Initial release of **samviva** — a Flutter liveness detection library powered by Google ML Kit Face Detection.
 
-* All public class names now carry the `SamvivaLiveness` prefix for consistency with the package name:
-  * `LivenessView` → `SamvivaLivenessView`
-  * `LivenessConfig` → `SamvivaLivenessConfig`
-  * `LivenessChallenge` → `SamvivaLivenessChallenge`
-  * `LivenessResult` → `SamvivaLivenessResult`
-  * `LivenessFailure` → `SamvivaLivenessFailure`
-  * `LivenessFailureReason` → `SamvivaLivenessFailureReason`
-  * `ChallengeUpdate` → `SamvivaLivenessChallengeUpdate`
-  * `LivenessEngine` → `SamvivaLivenessEngine`
-* `SamvivaLivenessView`: replaced separate `activeColor`, `overlayColor`, `titleStyle`, and `instructionStyle` parameters with `theme` (`SamvivaLivenessTheme`) and `textStyles` (`SamvivaLivenessTextStyles`)
+### Features
 
-### New features
-
-* **`SamvivaLivenessTheme`** — group all color customization in one place:
-  * `activeColor` — progress arc, done step circles, filled connectors, countdown number
-  * `errorColor` — no-face detected and failure state
-  * `overlayColor` — semi-transparent overlay outside the face oval
-  * `stepActiveColor` — active step circle fill, border, glow, and label
-  * `stepPendingColor` — pending step circle base color
-  * `connectorIdleColor` — unfilled connector line between steps
-
-* **`SamvivaLivenessLabels`** — override every user-visible string for localisation or custom copy:
-  * Step circle labels: `blinkLabel`, `smileLabel`, `turnLeftLabel`, `turnRightLabel`
-  * Bottom card instructions: `blinkInstruction`, `smileInstruction`, `turnLeftInstruction`, `turnRightInstruction`
-  * State messages: `positionFaceText`, `noFaceText`, `holdStillText`, `successText`, `failureText`
-
-* **`SamvivaLivenessTextStyles`** — override text styles for each text element:
-  * `titleStyle` — title at the top of the screen
-  * `instructionStyle` — instruction text in the bottom card
-  * `stepLabelStyle` — label below each step circle (color still controlled by theme)
-  * `countdownStyle` — large countdown number (color still controlled by theme)
-
-* **`successCountdown`** — optional countdown (in seconds) shown after all challenges pass before `onSuccess` fires
-
-* Polished UI: glassmorphism instruction card, progress arc, animated step indicator with connector lines, pulse animation, smooth color transitions
-
-## 0.1.0
-
-* Initial release
-* Active liveness detection powered by Google ML Kit Face Detection
-* Supported challenges: blink, smile, turn left, turn right
-* Configurable probability thresholds per challenge
-* Plug-and-play `LivenessView` widget with built-in camera preview and face overlay
+* **Plug-and-play `SamvivaLivenessView` widget** — drop into any `Scaffold` body; handles camera initialization, ML Kit processing, and challenge sequencing automatically
+* **4 active liveness challenges** powered by Google ML Kit on-device face classification:
+  * `SamvivaLivenessChallenge.blink` — detects eye closure via `eyeOpenProbability`
+  * `SamvivaLivenessChallenge.smile` — detects smile via `smilingProbability`
+  * `SamvivaLivenessChallenge.turnLeft` — detects head turn via `headEulerAngleY`
+  * `SamvivaLivenessChallenge.turnRight` — detects head turn via `headEulerAngleY`
+* **Configurable probability thresholds** via `SamvivaLivenessConfig`:
+  * `blinkEyeClosedThreshold` — lower = stricter blink detection
+  * `smileThreshold` — higher = stricter smile detection
+  * `headTurnAngle` — higher = must turn head further
+  * `challengeTimeout` and `totalTimeout` for session control
+* **Per-frame probability callback** via `onChallengeUpdate` for logging and debugging
+* **Optional success countdown** via `successCountdown` — shows a 3…2…1 overlay before firing `onSuccess`
+* **Full color theming** via `SamvivaLivenessTheme`:
+  * `activeColor`, `errorColor`, `overlayColor`
+  * `stepActiveColor`, `stepPendingColor`, `connectorIdleColor`
+* **Full text localisation** via `SamvivaLivenessLabels` — override every user-visible string (step labels, instructions, state messages) for any language
+* **Full text style customization** via `SamvivaLivenessTextStyles`:
+  * `titleStyle`, `instructionStyle`, `stepLabelStyle`, `countdownStyle`
+* **Polished built-in UI**:
+  * Live camera preview with face oval cutout overlay
+  * Sweeping progress arc around the oval
+  * Animated step indicator with connector lines
+  * Glassmorphism instruction card with animated text transitions
+  * Pulse animation during active detection
+  * Smooth color transitions between states
+* All processing is **on-device** — no server, no network call
+* Supports **Android** (NV21 image format) and **iOS** (BGRA8888 image format)

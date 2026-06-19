@@ -18,7 +18,15 @@ import '../models/liveness_text_styles.dart';
 import '../models/liveness_theme.dart';
 import 'face_overlay_painter.dart';
 
-enum _ViewState { initializing, ready, noFace, detecting, countdown, success, failure }
+enum _ViewState {
+  initializing,
+  ready,
+  noFace,
+  detecting,
+  countdown,
+  success,
+  failure
+}
 
 /// A plug-and-play widget that shows a live camera preview with face overlay
 /// and runs liveness challenges powered by Google ML Kit.
@@ -149,7 +157,8 @@ class _SamvivaLivenessViewState extends State<SamvivaLivenessView>
     _challengeTimer = Timer(widget.config.challengeTimeout, () {
       final current = _engine.currentChallenge;
       if (current != null) {
-        _handleFailure(SamvivaLivenessFailure.challengeTimeout(current.instruction));
+        _handleFailure(
+            SamvivaLivenessFailure.challengeTimeout(current.instruction));
       }
     });
   }
@@ -246,8 +255,7 @@ class _SamvivaLivenessViewState extends State<SamvivaLivenessView>
   }
 
   void _handleFailure(SamvivaLivenessFailure failure) {
-    if (_viewState == _ViewState.success ||
-        _viewState == _ViewState.failure) {
+    if (_viewState == _ViewState.success || _viewState == _ViewState.failure) {
       return;
     }
     _cancelTimers();
@@ -422,7 +430,8 @@ class _SamvivaLivenessViewState extends State<SamvivaLivenessView>
       width: 36,
       height: 1.5,
       margin: const EdgeInsets.only(bottom: 20),
-      color: filled ? widget.theme.activeColor : widget.theme.connectorIdleColor,
+      color:
+          filled ? widget.theme.activeColor : widget.theme.connectorIdleColor,
     );
   }
 

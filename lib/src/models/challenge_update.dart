@@ -1,14 +1,14 @@
 import 'liveness_challenge.dart';
 
 /// Real-time update emitted for every camera frame during a challenge.
-class ChallengeUpdate {
+class SamvivaLivenessChallengeUpdate {
   /// The challenge currently being evaluated.
-  final LivenessChallenge challenge;
+  final SamvivaLivenessChallenge challenge;
 
   /// Raw probability value returned by Google ML Kit (0.0 – 1.0).
   ///
-  /// For [LivenessChallenge.blink]: average eye open probability (lower = more closed).
-  /// For [LivenessChallenge.smile]: smile probability (higher = more confident smile).
+  /// For [SamvivaLivenessChallenge.blink]: average eye open probability (lower = more closed).
+  /// For [SamvivaLivenessChallenge.smile]: smile probability (higher = more confident smile).
   /// For head turns: absolute Euler Y angle in degrees.
   final double probability;
 
@@ -18,7 +18,7 @@ class ChallengeUpdate {
   /// Whether [probability] crossed [threshold] — challenge passed.
   final bool isPassed;
 
-  const ChallengeUpdate({
+  const SamvivaLivenessChallengeUpdate({
     required this.challenge,
     required this.probability,
     required this.threshold,

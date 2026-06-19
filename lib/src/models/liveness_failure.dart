@@ -1,5 +1,5 @@
 /// Reason why the liveness session failed.
-enum LivenessFailureReason {
+enum SamvivaLivenessFailureReason {
   timeout,
   challengeTimeout,
   cameraPermissionDenied,
@@ -8,33 +8,33 @@ enum LivenessFailureReason {
 }
 
 /// Failure details returned when liveness detection does not pass.
-class LivenessFailure {
-  final LivenessFailureReason reason;
+class SamvivaLivenessFailure {
+  final SamvivaLivenessFailureReason reason;
   final String message;
 
-  const LivenessFailure({
+  const SamvivaLivenessFailure({
     required this.reason,
     required this.message,
   });
 
-  factory LivenessFailure.timeout() => const LivenessFailure(
-        reason: LivenessFailureReason.timeout,
+  factory SamvivaLivenessFailure.timeout() => const SamvivaLivenessFailure(
+        reason: SamvivaLivenessFailureReason.timeout,
         message: 'Liveness session timed out',
       );
 
-  factory LivenessFailure.challengeTimeout(String challengeName) =>
-      LivenessFailure(
-        reason: LivenessFailureReason.challengeTimeout,
+  factory SamvivaLivenessFailure.challengeTimeout(String challengeName) =>
+      SamvivaLivenessFailure(
+        reason: SamvivaLivenessFailureReason.challengeTimeout,
         message: 'Challenge "$challengeName" timed out',
       );
 
-  factory LivenessFailure.cameraPermissionDenied() => const LivenessFailure(
-        reason: LivenessFailureReason.cameraPermissionDenied,
+  factory SamvivaLivenessFailure.cameraPermissionDenied() => const SamvivaLivenessFailure(
+        reason: SamvivaLivenessFailureReason.cameraPermissionDenied,
         message: 'Camera permission denied',
       );
 
-  factory LivenessFailure.cameraError(Object error) => LivenessFailure(
-        reason: LivenessFailureReason.cameraError,
+  factory SamvivaLivenessFailure.cameraError(Object error) => SamvivaLivenessFailure(
+        reason: SamvivaLivenessFailureReason.cameraError,
         message: 'Camera error: $error',
       );
 }

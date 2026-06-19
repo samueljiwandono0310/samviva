@@ -2,9 +2,9 @@ import 'dart:typed_data';
 import 'liveness_challenge.dart';
 
 /// Result returned when liveness detection succeeds.
-class LivenessResult {
+class SamvivaLivenessResult {
   /// All challenges that were completed in order.
-  final List<LivenessChallenge> completedChallenges;
+  final List<SamvivaLivenessChallenge> completedChallenges;
 
   /// Captured image of the user's face at the moment of completion (JPEG bytes).
   /// May be null if capturing failed.
@@ -13,7 +13,7 @@ class LivenessResult {
   /// UTC timestamp of when liveness was confirmed.
   final DateTime timestamp;
 
-  const LivenessResult({
+  const SamvivaLivenessResult({
     required this.completedChallenges,
     this.capturedImage,
     required this.timestamp,

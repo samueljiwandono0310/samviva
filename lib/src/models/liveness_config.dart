@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// Each threshold maps directly to a Google ML Kit Face Detection probability.
 /// Lower [blinkEyeClosedThreshold] or higher [smileThreshold] = stricter detection.
 @immutable
-class LivenessConfig {
+class SamvivaLivenessConfig {
   /// Eye open probability must be **below** this value to count as a blink.
   ///
   /// ML Kit returns a value from 0.0 (fully closed) to 1.0 (fully open).
@@ -40,7 +40,7 @@ class LivenessConfig {
   /// Default: `30 seconds`
   final Duration totalTimeout;
 
-  const LivenessConfig({
+  const SamvivaLivenessConfig({
     this.blinkEyeClosedThreshold = 0.3,
     this.smileThreshold = 0.75,
     this.headTurnAngle = 20.0,

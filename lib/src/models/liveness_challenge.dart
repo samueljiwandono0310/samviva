@@ -1,15 +1,15 @@
-enum LivenessChallenge {
+enum SamvivaLivenessChallenge {
   blink,
   smile,
   turnLeft,
   turnRight,
 }
 
-extension LivenessChallengeX on LivenessChallenge {
+extension SamvivaLivenessChallengeX on SamvivaLivenessChallenge {
   String get instruction => switch (this) {
-        LivenessChallenge.blink => 'Blink your eyes',
-        LivenessChallenge.smile => 'Smile',
-        LivenessChallenge.turnLeft => 'Turn your head left',
-        LivenessChallenge.turnRight => 'Turn your head right',
+        SamvivaLivenessChallenge.blink => 'Blink your eyes',
+        SamvivaLivenessChallenge.smile => 'Smile',
+        SamvivaLivenessChallenge.turnLeft => 'Turn your head left',
+        SamvivaLivenessChallenge.turnRight => 'Turn your head right',
       };
 }

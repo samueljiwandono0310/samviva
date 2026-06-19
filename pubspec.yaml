@@ -1,0 +1,19 @@
+name: samviva
+description: A Flutter liveness detection library powered by Google ML Kit. Detect live users with configurable probability thresholds via active face challenges.
+version: 0.1.0
+homepage: https://github.com/samueljiwandono/samviva
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.10.9
+  google_mlkit_face_detection: ^0.11.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
